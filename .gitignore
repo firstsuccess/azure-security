@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+!.env.sample
+node_modules/
+audit-data/
+*.log
+*.csv
+*.xlsx
+*.monja
+!samples/signins-ja.csv
+!samples/mail-en.csv
+!samples/monja-audit-demo.xlsx
