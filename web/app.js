@@ -759,7 +759,14 @@ function render(){
   else if(page in features)list(page,metric);
   else if(page==='settings')settings();
   else if(page==='export'){heading(page);button('workbook',panel(),downloadAll,true);snapshotPanel();}
-  else {heading(page);const box=panel();for(const key of ['intro','workOnly','offlineHelp','geoNote','mailNote','teamsNote','mfaNote'])note(key,box);}
+  else {
+    heading(page);
+    const box=panel();
+    for(const key of ['intro','workOnly','offlineHelp','geoNote','mailNote','teamsNote','mfaNote'])note(key,box);
+    e('h2',t('githubSource'),box);
+    const repository='https://github.com/firstsuccess/azure-security';
+    e('a',repository,box,{href:repository,target:'_blank',rel:'noopener noreferrer'});
+  }
 }
 by('login').onclick=login;
 by('menu').onclick=()=>by('nav').classList.toggle('open');

@@ -113,6 +113,7 @@ const lexicon = {
  mailNote:['利用状況レポートには遅延と匿名化の可能性があります。Microsoft 365 管理センターでレポート設定を確認してください。','Usage reports may be delayed or anonymized. Check report settings in the Microsoft 365 admin center.','使用情况报告可能延迟或匿名化。请在 Microsoft 365 管理中心检查报告设置。'],
  teamsNote:['Public Teamsの公開範囲は組織内です。','Public Teams are visible within the organization.','公共团队在组织内部可见。'],
  mfaNote:['認証方法の登録と実際のMFA要求は別の情報です。','MFA registration and enforcement are separate signals.','MFA 注册与实际强制要求是不同的信息。'],
+ githubSource:['GitHub ソースコード','Source code on GitHub','GitHub 源代码'],
  timezone:['タイムゾーン','Time zone','时区'],offlineHelp:['CSVを読み込む前にテナントを確認してください。ブラウザを再読み込みすると監査データは消去されます。','Verify the tenant before importing CSV. Reloading clears audit data.','导入 CSV 前请确认租户。重新加载会清除审计数据。']
 };
 export function translate(key, lang) {

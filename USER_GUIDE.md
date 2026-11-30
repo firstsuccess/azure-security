@@ -7,6 +7,13 @@
 3. `.env` に `PORT`（既定は `4387`）、監査対象の `AUDIT_TENANT_ID`、Microsoft ログインを使う場合は `CLIENT_ID` を設定します。[設定手順](SETUP.md)
 4. `START.bat` を実行すると、`.env` の **`PORT` で起動**します。ターミナルに表示された URL を開きます。たとえば `PORT=4387` なら `http://localhost:4387/` です。ポートを変更したら `START.bat` で起動し直します。Microsoft ログインを使う場合は Entra アプリ登録のリダイレクトURIにも新しいポートを反映してください。
 
+## Microsoftログイン用の `CLIENT_ID` を設定する
+
+1. Azure ポータルまたは Microsoft Entra 管理センターで「Microsoft Entra ID」→「アプリの登録」→「新規登録」を開きます。サポートされるアカウントの種類は「任意の組織ディレクトリ内のアカウント」を選びます。
+2. 登録したアプリの「認証」で「シングルページ アプリケーション（SPA）」を追加し、リダイレクトURIに `http://localhost:4387/redirect.html` を登録します。`.env` の `PORT` を変更している場合は、そのポート番号を使います。
+3. アプリの「概要」にある **アプリケーション（クライアント）ID** をコピーし、プロジェクト直下の `.env` の `CLIENT_ID=` に貼り付けて保存します。アプリのクライアントIDと、監査対象のテナントID（`AUDIT_TENANT_ID`）は別の値です。
+4. `START.bat` で起動し直し、「Microsoftでログイン」を選びます。監査機能に追加の同意が必要な場合は「追加の認証・アクセス許可」を選びます。[Entraの登録手順](SETUP.md#entra-id-への登録) · [機能ごとの権限](PERMISSIONS.md)
+
 ## Entraの対話型サインインログを取り込む
 
 Entra ID P1 以上がなく Graph で取得できない場合も、管理画面から対話型サインインログを CSV でダウンロードできます。[Microsoft公式の手順](https://learn.microsoft.com/ja-jp/entra/identity/monitoring-health/howto-download-logs)
